@@ -1,6 +1,8 @@
 import { createMeasurementPanel } from './desk-measurements.js';
+import { createReviewWorkbench } from './desk-workbench.js';
 
 const capture = createMeasurementPanel();
+createReviewWorkbench();
 const profile = document.querySelector('#profile');
 const status = document.querySelector('#profile-status');
 

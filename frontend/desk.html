@@ -27,6 +27,31 @@
         <div id="measurements"></div>
         <div id="review-result" role="status"></div>
       </section>
+      <section id="review-workbench" aria-labelledby="workbench-title">
+        <h2 id="workbench-title">复核工作台 · 布局复验与交接</h2>
+        <p data-role="workbench-status" role="status"></p>
+        <div data-role="adoption"></div>
+        <div data-role="adopted"></div>
+        <form data-role="claim-form">
+          <h3>领取布局复验手续</h3>
+          <label>基准测量
+            <select name="origin" required></select>
+          </label>
+          <label>复验步骤
+            <select name="step" required></select>
+          </label>
+          <label>用途
+            <select name="purpose">
+              <option value="corresponding">对应步骤布局复验（同位置同视口）</option>
+              <option value="same-size">同尺寸（窄屏）布局对照</option>
+            </select>
+          </label>
+          <label>值班人 <input name="operator" maxlength="48" placeholder="值班人"></label>
+          <button type="submit">领取</button>
+        </form>
+        <div data-role="claims"></div>
+        <div data-role="ledger"></div>
+      </section>
     </main>
     <script type="module" src="./desk.js"></script>
   </body>

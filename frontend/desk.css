@@ -30,3 +30,71 @@ img { display: block; max-width: 100%; }
 .profile-detail { margin-top: 1rem; }
 .profile-detail:empty { display: none; }
 .measurement-row { border-top: 1px solid #cadbd3; padding: .6rem 0; }
+
+/* 实际看图区随视口调整：默认（窄屏，如 390px）上下堆叠，详图占满可用宽度 */
+.profile-detail {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+.profile-detail img { width: 100%; height: auto; }
+
+/* 宽屏（如 1200px）：概要操作与详图并排，详图限定在较宽的看图区 */
+@media (min-width: 900px) {
+  .profile-detail {
+    display: grid;
+    grid-template-columns: minmax(14rem, 20rem) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.25rem;
+  }
+  .profile-detail h3,
+  .profile-detail p,
+  .profile-detail button { grid-column: 1; }
+  .profile-detail div {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+  }
+  .profile-detail img {
+    width: 100%;
+    max-width: 64rem;
+    height: auto;
+  }
+}
+
+/* 复核工作台 */
+#review-workbench select,
+#review-workbench input {
+  font: inherit;
+  margin: .2rem .4rem .2rem 0;
+  padding: .15rem .4rem;
+}
+#review-workbench label { display: inline-flex; align-items: center; margin-right: .8rem; }
+#review-workbench form { margin: .6rem 0; }
+.evidence-row,
+.claim-card {
+  border: 1px solid #cadbd3;
+  border-radius: .45rem;
+  padding: .55rem .7rem;
+  margin: .5rem 0;
+  background: #fbfdfb;
+}
+.evidence-row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.claim-card h4 { margin-top: 0; }
+.claim-history {
+  font-size: .85rem;
+  color: #41605a;
+  margin: .4rem 0 0;
+  padding-left: 1.1rem;
+}
+.ledger-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: .9rem;
+}
+.ledger-table th,
+.ledger-table td {
+  border: 1px solid #cadbd3;
+  padding: .35rem .5rem;
+  text-align: left;
+  vertical-align: top;
+}
